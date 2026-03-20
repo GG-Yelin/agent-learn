@@ -1,0 +1,12 @@
+# Milvus 客户端
+pymilvus==2.4.1
+
+# 向量生成（用于示例）
+sentence-transformers==2.3.1
+
+# 数据处理
+numpy==1.26.4
+pandas==2.2.0
+
+# 其他工具
+tqdm==4.67.3

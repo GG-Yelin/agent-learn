@@ -1,0 +1,10 @@
+# LangGraph 核心依赖（使用稳定且兼容的版本）
+langgraph==0.2.54
+langchain-core==0.3.24
+langgraph-checkpoint==2.0.4
+
+# LLM 提供商
+langchain-openai==0.2.10
+
+# 实用工具
+python-dotenv==1.0.0
