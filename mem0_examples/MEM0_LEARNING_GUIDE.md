@@ -285,25 +285,28 @@ config = {
 
 - Python 3.10+
 - OpenAI API Key（或其他 LLM 提供商）
-- Qdrant 向量数据库（推荐）或其他支持的向量数据库
+- Milvus 向量数据库（本项目使用）
 
 ### 安装步骤
 
-#### 1. 安装 Qdrant（Docker）
+#### 1. 启动 Milvus（Docker）
 
 ```bash
-# 拉取并启动 Qdrant
-docker run -d --name qdrant \
-  -p 6333:6333 \
-  -p 6334:6334 \
-  qdrant/qdrant
+# 拉取并启动 Milvus（与 milvus_examples 共用同一实例）
+docker run -d --name milvus-standalone \
+  -p 19530:19530 \
+  -p 9091:9091 \
+  milvusdb/milvus:latest \
+  standalone
 
 # 验证运行
-docker ps | grep qdrant
+docker ps | grep milvus
 
 # 查看日志
-docker logs qdrant
+docker logs milvus-standalone
 ```
+
+**注意**: 如果你已经为学习 Milvus 启动了服务，无需重复启动，mem0 和 milvus_examples 可以共用同一个 Milvus 实例。
 
 #### 2. 安装 Python 依赖
 
@@ -687,11 +690,11 @@ temperature = 0.8  # 不推荐
 # ✅ 推荐：使用明确的集合名
 config = {
     "vector_store": {
-        "provider": "qdrant",
+        "provider": "milvus",
         "config": {
             "collection_name": "my_app_memories",  # 明确命名
             "host": "localhost",
-            "port": 6333
+            "port": 19530
         }
     }
 }
@@ -926,14 +929,21 @@ config = {
 **推荐配置**:
 
 ```python
-# 开发环境 - Qdrant（轻量、易用）
+# 本项目使用 - Milvus（高性能、可扩展，与 milvus_examples 共用）
+"vector_store": {
+    "provider": "milvus",
+    "config": {
+        "host": "localhost",
+        "port": 19530,
+        "collection_name": "memories"
+    }
+}
+
+# 其他选择 - Qdrant（轻量、易用）
 "vector_store": {"provider": "qdrant"}
 
 # 生产环境 - Pinecone（托管、高可用）
 "vector_store": {"provider": "pinecone"}
-
-# 大规模 - Milvus（高性能、可扩展）
-"vector_store": {"provider": "milvus"}
 
 # 已有基础设施 - Chroma
 "vector_store": {"provider": "chroma"}
@@ -982,10 +992,10 @@ memory.add(messages, user_id="alice", infer=False)
 # 使用自己的基础设施
 config = {
     "vector_store": {
-        "provider": "qdrant",
+        "provider": "milvus",
         "config": {
             "host": "your-private-server",  # 私有部署
-            "port": 6333
+            "port": 19530
         }
     },
     "llm": {

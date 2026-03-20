@@ -46,11 +46,11 @@ class MemoryEnhancedAgent:
 
         config = {
             "vector_store": {
-                "provider": "qdrant",
+                "provider": "milvus",
                 "config": {
                     "collection_name": "agent_integration",
                     "host": "localhost",
-                    "port": 6333,
+                    "port": 19530,
                 }
             }
         }
@@ -157,11 +157,11 @@ class MultiAgentSystem:
     def __init__(self):
         config = {
             "vector_store": {
-                "provider": "qdrant",
+                "provider": "milvus",
                 "config": {
                     "collection_name": "multi_agent_system",
                     "host": "localhost",
-                    "port": 6333,
+                    "port": 19530,
                 }
             }
         }

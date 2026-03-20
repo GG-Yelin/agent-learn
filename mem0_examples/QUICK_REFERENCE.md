@@ -7,17 +7,17 @@
 ```python
 from mem0 import Memory
 
-# 默认配置（OpenAI + Qdrant）
+# 默认配置（OpenAI + Milvus）
 memory = Memory()
 
 # 自定义配置
 config = {
     "vector_store": {
-        "provider": "qdrant",
+        "provider": "milvus",
         "config": {
             "collection_name": "my_memories",
             "host": "localhost",
-            "port": 6333
+            "port": 19530
         }
     },
     "llm": {
@@ -248,7 +248,17 @@ filters = {
 ### 支持的向量数据库
 
 ```python
-# Qdrant（推荐开发）
+# Milvus（推荐，本项目使用）
+"vector_store": {
+    "provider": "milvus",
+    "config": {
+        "host": "localhost",
+        "port": 19530,
+        "collection_name": "memories"
+    }
+}
+
+# Qdrant（轻量级）
 "vector_store": {
     "provider": "qdrant",
     "config": {
@@ -264,16 +274,6 @@ filters = {
     "config": {
         "api_key": "your-key",
         "index_name": "memories"
-    }
-}
-
-# Milvus（高性能）
-"vector_store": {
-    "provider": "milvus",
-    "config": {
-        "host": "localhost",
-        "port": 19530,
-        "collection_name": "memories"
     }
 }
 
@@ -485,11 +485,11 @@ results = memory.search(query="...", rerank=True)
 
 ```python
 # ❌ 错误
-memory = Memory()  # Qdrant 未启动
+memory = Memory()  # Milvus 未启动
 
 # ✅ 正确
-# 1. 先启动 Qdrant
-docker run -d -p 6333:6333 qdrant/qdrant
+# 1. 先启动 Milvus
+docker run -d -p 19530:19530 milvusdb/milvus:latest standalone
 
 # 2. 再初始化
 memory = Memory()
@@ -682,8 +682,8 @@ def export_memories(user_id: str, output_file: str):
 ## 🚀 快速开始
 
 ```bash
-# 1. 启动 Qdrant
-docker run -d -p 6333:6333 qdrant/qdrant
+# 1. 启动 Milvus（如果还未启动）
+docker run -d -p 19530:19530 milvusdb/milvus:latest standalone
 
 # 2. 设置 API Key
 export OPENAI_API_KEY="sk-..."

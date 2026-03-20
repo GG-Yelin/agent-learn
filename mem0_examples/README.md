@@ -18,20 +18,23 @@ mem0_examples/
 
 ## 🚀 快速开始
 
-### 1. 安装 Qdrant 服务
+### 1. 启动 Milvus 服务
 
 **使用 Docker（推荐）**：
 
 ```bash
-# 拉取并启动 Qdrant
-docker run -d --name qdrant \
-  -p 6333:6333 \
-  -p 6334:6334 \
-  qdrant/qdrant
+# 拉取并启动 Milvus（与 milvus_examples 共用）
+docker run -d --name milvus-standalone \
+  -p 19530:19530 \
+  -p 9091:9091 \
+  milvusdb/milvus:latest \
+  standalone
 
 # 验证运行状态
-docker ps | grep qdrant
+docker ps | grep milvus
 ```
+
+**注意**: 如果你已经为 `milvus_examples` 启动了 Milvus，无需重复启动，直接使用即可。
 
 ### 2. 配置环境变量
 
@@ -85,7 +88,7 @@ python 04_agent_integration.py
 - 理解用户隔离
 
 **运行前提**:
-- Qdrant 服务已启动
+- Milvus 服务已启动
 - OPENAI_API_KEY 已设置
 
 **核心代码**:
@@ -239,9 +242,9 @@ executor.execute("执行方案")     # Agent 3（能看到前面的所有记忆�
 
 ### 第一步: 快速入门（30分钟）
 
-1. **启动 Qdrant 服务**
+1. **启动 Milvus 服务**
 ```bash
-docker run -d -p 6333:6333 qdrant/qdrant
+docker run -d -p 19530:19530 milvusdb/milvus:latest standalone
 ```
 
 2. **配置 API Key**
@@ -340,18 +343,18 @@ Session Memory → 临时上下文（本次会话讨论什么）
 
 ## 🔧 常见问题
 
-### Q: Qdrant 连接失败？
+### Q: Milvus 连接失败？
 
 **A**: 检查：
 ```bash
-# 1. 确认 Qdrant 已启动
-docker ps | grep qdrant
+# 1. 确认 Milvus 已启动
+docker ps | grep milvus
 
 # 2. 检查端口
-curl http://localhost:6333/health
+netstat -an | grep 19530
 
 # 3. 查看日志
-docker logs qdrant
+docker logs milvus-standalone
 ```
 
 ### Q: 记忆没有被提取？
@@ -505,7 +508,7 @@ for user_id in users:
 ### 必需
 - Python 3.10+
 - OpenAI API Key（或其他 LLM）
-- Qdrant（或其他向量数据库）
+- Milvus（或其他向量数据库）
 
 ### 可选
 - Neo4j（图记忆功能）

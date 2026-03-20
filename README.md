@@ -91,8 +91,9 @@ python 01_basic_operations.py
 ### 4. 学习 Mem0
 
 ```bash
-# 启动 Qdrant 服务
-docker run -d --name qdrant -p 6333:6333 qdrant/qdrant
+# 使用已启动的 Milvus 服务（与 milvus_examples 共用）
+# 如果还未启动 Milvus：
+docker run -d --name milvus-standalone -p 19530:19530 milvusdb/milvus:latest standalone
 
 # 配置环境变量
 echo "OPENAI_API_KEY=sk-..." > .env

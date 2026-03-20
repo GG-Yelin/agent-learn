@@ -3,3 +3,8 @@ openai==1.58.1
 qdrant-client==1.12.1
 sentence-transformers==2.3.1
 python-dotenv==1.0.0
+
+# 注意：
+# 1. 本项目 mem0 配置使用 Milvus 作为向量数据库
+# 2. qdrant-client 需要保留（mem0ai 包依赖，即使不用 Qdrant）
+# 3. Milvus 的依赖（pymilvus 等）已在 milvus_examples/requirements.txt 中

@@ -43,11 +43,11 @@ class ChatbotWithMemory:
         # 初始化 Memory
         config = {
             "vector_store": {
-                "provider": "qdrant",
+                "provider": "milvus",
                 "config": {
                     "collection_name": "chatbot_memory",
                     "host": "localhost",
-                    "port": 6333,
+                    "port": 19530,
                 }
             },
             "llm": {
@@ -239,7 +239,7 @@ def demo_chatbot():
 
         print("\n💡 常见问题：")
         print("   1. OPENAI_API_KEY 未设置")
-        print("   2. Qdrant 服务未启动")
+        print("   2. Milvus 服务未启动")
         print("   3. 网络连接问题")
 
 

@@ -4,13 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="235b70ed-34ce-4f2e-bb02-ac0fe14f2ee1" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/agent-learn.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+    <list default="true" id="235b70ed-34ce-4f2e-bb02-ac0fe14f2ee1" name="Changes" comment="INIT">
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mem0_examples/01_basic_memory.py" beforeDir="false" afterPath="$PROJECT_DIR$/mem0_examples/01_basic_memory.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mem0_examples/02_chat_with_memory.py" beforeDir="false" afterPath="$PROJECT_DIR$/mem0_examples/02_chat_with_memory.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mem0_examples/03_advanced_features.py" beforeDir="false" afterPath="$PROJECT_DIR$/mem0_examples/03_advanced_features.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mem0_examples/04_agent_integration.py" beforeDir="false" afterPath="$PROJECT_DIR$/mem0_examples/04_agent_integration.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mem0_examples/MEM0_LEARNING_GUIDE.md" beforeDir="false" afterPath="$PROJECT_DIR$/mem0_examples/MEM0_LEARNING_GUIDE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mem0_examples/QUICK_REFERENCE.md" beforeDir="false" afterPath="$PROJECT_DIR$/mem0_examples/QUICK_REFERENCE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mem0_examples/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/mem0_examples/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mem0_examples/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/mem0_examples/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,6 +55,19 @@
       <option name="presentableId" value="Default" />
       <updated>1773907817349</updated>
     </task>
+    <task id="LOCAL-00001" summary="INIT">
+      <option name="closed" value="true" />
+      <created>1774002693250</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1774002693250</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="INIT" />
+    <option name="LAST_COMMIT_MESSAGE" value="INIT" />
   </component>
 </project>

@@ -30,11 +30,11 @@ def demo_metadata_and_filtering():
 
     config = {
         "vector_store": {
-            "provider": "qdrant",
+            "provider": "milvus",
             "config": {
                 "collection_name": "metadata_demo",
                 "host": "localhost",
-                "port": 6333,
+                "port": 19530,
             }
         }
     }
@@ -168,11 +168,11 @@ def demo_multi_level_memory():
 
     config = {
         "vector_store": {
-            "provider": "qdrant",
+            "provider": "milvus",
             "config": {
                 "collection_name": "multilevel_demo",
                 "host": "localhost",
-                "port": 6333,
+                "port": 19530,
             }
         }
     }
@@ -287,11 +287,11 @@ def demo_graph_memory():
     # 注意：图记忆需要额外配置 graph_store
     config = {
         "vector_store": {
-            "provider": "qdrant",
+            "provider": "milvus",
             "config": {
                 "collection_name": "graph_demo",
                 "host": "localhost",
-                "port": 6333,
+                "port": 19530,
             }
         },
         "graph_store": {
@@ -310,7 +310,7 @@ def demo_graph_memory():
     print("=" * 70)
 
     print("\n📋 配置说明：")
-    print("   vector_store: Qdrant（存储向量）")
+    print("   vector_store: Milvus（存储向量）")
     print("   graph_store: Neo4j（存储实体和关系）")
     print()
 
@@ -359,11 +359,11 @@ def demo_custom_categories():
 
     config = {
         "vector_store": {
-            "provider": "qdrant",
+            "provider": "milvus",
             "config": {
                 "collection_name": "custom_categories_demo",
                 "host": "localhost",
-                "port": 6333,
+                "port": 19530,
             }
         },
         "custom_categories": [
@@ -431,11 +431,11 @@ def demo_multi_agent_memory():
 
     config = {
         "vector_store": {
-            "provider": "qdrant",
+            "provider": "milvus",
             "config": {
                 "collection_name": "multi_agent_demo",
                 "host": "localhost",
-                "port": 6333,
+                "port": 19530,
             }
         }
     }
@@ -529,11 +529,11 @@ def demo_advanced_search():
 
     config = {
         "vector_store": {
-            "provider": "qdrant",
+            "provider": "milvus",
             "config": {
                 "collection_name": "advanced_search_demo",
                 "host": "localhost",
-                "port": 6333,
+                "port": 19530,
             }
         }
     }
@@ -715,7 +715,7 @@ def main():
         traceback.print_exc()
 
         print("\n💡 检查事项：")
-        print("   1. Qdrant 服务是否运行")
+        print("   1. Milvus 服务是否运行")
         print("   2. OPENAI_API_KEY 是否设置")
         print("   3. 网络连接是否正常")
 

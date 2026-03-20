@@ -33,15 +33,15 @@ def demo_basic_operations():
     # ========================================
     print("\n📦 初始化 Mem0...")
 
-    # 配置（使用默认配置：OpenAI + Qdrant）
+    # 配置（使用 OpenAI + Milvus）
     # 注意：需要设置 OPENAI_API_KEY 环境变量
     config = {
         "vector_store": {
-            "provider": "qdrant",
+            "provider": "milvus",
             "config": {
                 "collection_name": "basic_memory_demo",
                 "host": "localhost",
-                "port": 6333,
+                "port": 19530,
             }
         }
     }
@@ -53,7 +53,7 @@ def demo_basic_operations():
         print(f"❌ 初始化失败: {e}")
         print("\n💡 提示：")
         print("   1. 确保已设置 OPENAI_API_KEY 环境变量")
-        print("   2. 确保 Qdrant 服务已启动（docker run -p 6333:6333 qdrant/qdrant）")
+        print("   2. 确保 Milvus 服务已启动（docker run -d -p 19530:19530 milvusdb/milvus:latest standalone）")
         return
 
     # ========================================
